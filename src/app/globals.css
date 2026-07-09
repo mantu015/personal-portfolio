@@ -1,26 +1,242 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #050505;
+  --foreground: #ffffff;
+  --primary-glow: radial-gradient(rgba(0, 210, 255, 0.15), rgba(0, 0, 0, 0));
+  --secondary-glow: radial-gradient(rgba(157, 78, 221, 0.15), rgba(0, 0, 0, 0));
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html, body {
+  background-color: var(--background);
+  color: var(--foreground);
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+  width: 100%;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Glassmorphism utility */
+.glassmorphism {
+  background: rgba(10, 10, 10, 0.6);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glassmorphism-light {
+  background: rgba(255, 255, 255, 0.02);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Hide native scrollbars if using smooth scroll, but allow scrolling */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+}
+@supports (scrollbar-width: none) {
+  .no-scrollbar {
+    scrollbar-width: none;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+::-webkit-scrollbar-thumb {
+  background: #1a1a1a;
+  border-radius: 3px;
+  border: 1px solid #050505;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00d2ff;
+}
+
+/* Custom Cursor Trail */
+.custom-cursor {
+  width: 8px;
+  height: 8px;
+  background-color: #00d2ff;
+  border-radius: 50%;
+  position: fixed;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 9999;
+  transition: width 0.3s, height 0.3s, background-color 0.3s;
+}
+
+.custom-cursor-follower {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(157, 78, 221, 0.4);
+  border-radius: 50%;
+  position: fixed;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 9998;
+  transition: transform 0.1s ease-out, width 0.3s, height 0.3s, border-color 0.3s;
+}
+
+/* Magnetic active states */
+.custom-cursor.active {
+  width: 4px;
+  height: 4px;
+  background-color: #ffffff;
+}
+
+.custom-cursor-follower.active {
+  width: 60px;
+  height: 60px;
+  border-color: rgba(0, 210, 255, 0.8);
+  background-color: rgba(0, 210, 255, 0.05);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+
+.hero-card-3d {
+  transform-style: preserve-3d;
+}
+
+.hero-card-badge {
+  transform: translateZ(30px);
+}
+
+/* Mesh background lighting effects */
+.glow-bg {
+  position: absolute;
+  width: 800px;
+  height: 800px;
+  border-radius: 50%;
+  filter: blur(140px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+  mix-blend-mode: screen;
+}
+
+/* Hover shine card animation */
+.hover-shine-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.01);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: border-color 0.3s ease;
+}
+
+.project-visual {
+  transform: perspective(1400px) rotateX(8deg) rotateY(-12deg);
+  transition: transform 0.7s ease, box-shadow 0.7s ease;
+  animation: projectFloat 6.5s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.project-card-glow {
+  pointer-events: none;
+}
+
+.project-visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0, 210, 255, 0.12), transparent 40%, rgba(157, 78, 221, 0.2));
+  opacity: 0.6;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.project-visual:hover::before {
+  opacity: 0.85;
+}
+
+.project-visual:hover {
+  transform: perspective(1400px) rotateX(0deg) rotateY(0deg) translateY(-8px) scale(1.02);
+}
+
+.project-visual .project-label-pill,
+.project-visual .project-stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(4, 9, 18, 0.78);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  padding: 0.4rem 0.8rem;
+  font-size: 0.7rem;
+  font-family: var(--font-geist-mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+  max-width: 80%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.project-visual .project-stat-pill {
+  color: #9de7ff;
+}
+
+@keyframes projectFloat {
+  0%,
+  100% {
+    transform: perspective(1400px) rotateX(7deg) rotateY(-10deg) translateY(0px);
+  }
+  50% {
+    transform: perspective(1400px) rotateX(6deg) rotateY(-8deg) translateY(-6px);
+  }
+}
+
+.hover-shine-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.05) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-25deg);
+  transition: 0.75s;
+}
+
+.hover-shine-card:hover::after {
+  left: 150%;
+}
+
+.hover-shine-card:hover {
+  border-color: rgba(0, 210, 255, 0.2);
+}
+
+/* Text Masking Animation */
+.text-mask-reveal {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+}
+
+/* Custom Scroll Progress Bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(to right, #00d2ff, #9d4edd);
+  z-index: 10000;
+  width: 0%;
 }
