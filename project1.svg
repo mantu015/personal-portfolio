@@ -1,0 +1,39 @@
+<svg width="800" height="500" viewBox="0 0 800 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" rx="36" fill="#05060d"/>
+  <rect x="30" y="30" width="740" height="440" rx="36" fill="url(#bg)"/>
+  <rect x="76" y="96" width="292" height="308" rx="30" fill="#08131f" stroke="#1d3a5a" stroke-width="2"/>
+  <rect x="98" y="118" width="248" height="42" rx="16" fill="#0b2b52"/>
+  <text x="114" y="147" fill="#d6e2ff" font-size="18" font-family="Inter, sans-serif" font-weight="700">Profile</text>
+  <rect x="118" y="174" width="248" height="24" rx="12" fill="#0c1e32"/>
+  <text x="128" y="191" fill="#8cc9ff" font-size="12" font-family="Inter, sans-serif">Resume parsed</text>
+  <rect x="118" y="206" width="248" height="18" rx="9" fill="#112442"/>
+  <rect x="118" y="232" width="248" height="18" rx="9" fill="#112442"/>
+  <rect x="118" y="258" width="248" height="18" rx="9" fill="#112442"/>
+  <rect x="118" y="284" width="248" height="18" rx="9" fill="#112442"/>
+  <rect x="118" y="310" width="248" height="18" rx="9" fill="#112442"/>
+  <rect x="118" y="336" width="248" height="18" rx="9" fill="#112442"/>
+  <rect x="118" y="362" width="248" height="18" rx="9" fill="#112442"/>
+  <rect x="400" y="94" width="304" height="320" rx="34" fill="#07131e" stroke="#203558" stroke-width="2"/>
+  <rect x="432" y="126" width="238" height="36" rx="18" fill="#0a2348"/>
+  <text x="444" y="152" fill="#d6e2ff" font-size="16" font-family="Inter, sans-serif" font-weight="700">Job Matches</text>
+  <rect x="432" y="176" width="238" height="56" rx="20" fill="#0b1f33"/>
+  <text x="444" y="197" fill="#8cc9ff" font-size="14" font-family="Inter, sans-serif" font-weight="700">Machine Learning Engineer</text>
+  <text x="444" y="215" fill="#9ab7ff" font-size="12" font-family="Inter, sans-serif">AutoAI • Remote • Applied</text>
+  <rect x="432" y="244" width="238" height="56" rx="20" fill="#0b1f33"/>
+  <text x="444" y="265" fill="#8cc9ff" font-size="14" font-family="Inter, sans-serif" font-weight="700">SDE II</text>
+  <text x="444" y="283" fill="#9ab7ff" font-size="12" font-family="Inter, sans-serif">Fintech • Global • Follow-up pending</text>
+  <rect x="432" y="312" width="238" height="56" rx="20" fill="#0b1f33"/>
+  <text x="444" y="333" fill="#8cc9ff" font-size="14" font-family="Inter, sans-serif" font-weight="700">Data Scientist</text>
+  <text x="444" y="351" fill="#9ab7ff" font-size="12" font-family="Inter, sans-serif">AI Platform • Hybrid • Interview scheduled</text>
+  <rect x="432" y="376" width="238" height="32" rx="16" fill="#0f2d52"/>
+  <text x="444" y="398" fill="#00d2ff" font-size="12" font-family="Inter, sans-serif">Autonomous application routing</text>
+  <circle cx="740" cy="116" r="12" fill="#00d2ff"/>
+  <circle cx="740" cy="116" r="8" fill="#07131e"/>
+  <circle cx="696" cy="116" r="10" fill="#9d4edd"/>
+  <defs>
+    <linearGradient id="bg" x1="30" y1="30" x2="770" y2="470" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#07101d"/>
+      <stop offset="1" stop-color="#05070f"/>
+    </linearGradient>
+  </defs>
+</svg>
